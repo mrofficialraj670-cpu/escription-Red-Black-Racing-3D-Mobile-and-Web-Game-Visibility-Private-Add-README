@@ -1,0 +1,159 @@
+:root {
+  color-scheme: dark;
+  font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+  background: #080808;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #game {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+}
+
+#game {
+  position: relative;
+  background: #080808;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hud {
+  position: absolute;
+  top: max(18px, env(safe-area-inset-top));
+  left: 18px;
+  right: 18px;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.hud-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 116px;
+  padding: 9px 12px;
+  border-left: 3px solid #ff2317;
+  background: linear-gradient(90deg, rgba(8,8,8,.92), rgba(8,8,8,.18));
+  text-shadow: 0 2px 8px #000;
+}
+
+.hud-card span {
+  color: #aaa;
+  font: 700 10px/1.2 Arial, sans-serif;
+  letter-spacing: 2px;
+}
+
+.hud-card strong {
+  margin-top: 3px;
+  font-size: 28px;
+  line-height: 1;
+  letter-spacing: 1px;
+}
+
+.hud-card small { color: #ff392d; font-size: 10px; }
+.hud-right { align-items: flex-end; border-left: 0; border-right: 3px solid #ff2317; background: linear-gradient(-90deg, rgba(8,8,8,.92), rgba(8,8,8,.18)); }
+
+.menu {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background:
+    linear-gradient(115deg, rgba(0,0,0,.2), rgba(0,0,0,.78)),
+    radial-gradient(circle at 50% 20%, rgba(255,35,23,.15), transparent 38%);
+}
+
+.brand {
+  text-align: center;
+  transform: skewY(-2deg);
+  filter: drop-shadow(0 10px 20px #000);
+}
+
+.eyebrow {
+  display: block;
+  color: #fff;
+  font: 800 11px/1 Arial, sans-serif;
+  letter-spacing: 8px;
+  margin: 0 0 6px 8px;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: clamp(64px, 16vw, 118px);
+  line-height: .82;
+  letter-spacing: -5px;
+  font-style: italic;
+  -webkit-text-stroke: 1px #fff;
+  text-shadow: 8px 8px 0 #171717, 11px 11px 0 #ff2317;
+}
+
+.brand h1 span { color: #ff2317; -webkit-text-stroke: 1px #ff2317; }
+.brand p { margin: 18px 0 0; color: #bbb; font: 800 11px/1 Arial, sans-serif; letter-spacing: 5px; }
+
+.start-button {
+  width: min(290px, 72vw);
+  height: 64px;
+  margin-top: 54px;
+  border: 0;
+  border-radius: 2px;
+  color: #fff;
+  background: linear-gradient(135deg, #ff3023 0 88%, #a40d06 88%);
+  box-shadow: 0 10px 30px rgba(255,35,23,.25), inset 0 0 0 1px rgba(255,255,255,.18);
+  font: italic 900 22px/1 Arial, sans-serif;
+  letter-spacing: 1px;
+  clip-path: polygon(5% 0, 100% 0, 95% 100%, 0 100%);
+  cursor: pointer;
+}
+
+.start-button:active { transform: scale(.97); background: #d91d13; }
+.start-button b { display: block; margin-top: 7px; color: rgba(255,255,255,.58); font: 800 8px/1 Arial, sans-serif; letter-spacing: 3px; }
+.best { margin-top: 18px; color: #777; font: 700 9px/1 Arial, sans-serif; letter-spacing: 2px; }
+.best strong { color: #eee; margin-left: 6px; }
+
+.game-over { background: rgba(5,5,5,.86); }
+.game-over .brand h1 { font-size: clamp(56px, 14vw, 96px); }
+.game-over .start-button { margin-top: 24px; }
+.result { margin-top: 34px; display: flex; flex-direction: column; align-items: center; }
+.result span { color: #777; font: 800 9px/1 Arial, sans-serif; letter-spacing: 3px; }
+.result strong { margin-top: 8px; font-size: 38px; }
+
+.controls {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: max(24px, env(safe-area-inset-bottom));
+  z-index: 6;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 22px;
+  pointer-events: none;
+}
+
+.controls button {
+  width: 82px;
+  height: 82px;
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 50%;
+  color: rgba(255,255,255,.86);
+  background: rgba(12,12,12,.42);
+  font-size: 24px;
+  backdrop-filter: blur(3px);
+  pointer-events: auto;
+}
+
+.controls button:active { background: rgba(255,35,23,.72); transform: scale(.94); }
+
+[hidden] { display: none !important; }
